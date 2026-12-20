@@ -1,15 +1,25 @@
-# Customer Care Churn Prediction
+# Customer Care & Mobile Money Fraud Detection
 
-A machine learning notebook for predicting customer churn using synthetic transaction and support-ticket data, exploratory data analysis, feature engineering, and a Random Forest classifier.
+A machine learning repository containing two end-to-end Jupyter notebooks for customer churn prediction and mobile money fraud/anomaly detection.
 
-## Overview
+## Notebooks
 
-[customercare.ipynb](customercare.ipynb) walks through an end-to-end churn prediction workflow:
+### 1. Customer Care Churn Prediction ([customercare.ipynb](customercare.ipynb))
 
-1. **Synthetic Data Generation**: Generates a dataset of 2,000 customers with behavioral and transactional features (`tenure_months`, `monthly_tx_count`, `avg_tx_value_kes`, `days_since_last_tx`, `support_tickets_90d`, `failed_tx_rate`) and a derived `churned` target.
-2. **Exploratory Data Analysis (EDA)**: Visualizes churn patterns across days since last transaction, 90-day support tickets, and average transaction value (KES).
-3. **Feature Engineering**: Adds `monthly_volume_kes` and `tx_per_tenure_month`.
-4. **Modeling & Evaluation**: Trains a balanced `RandomForestClassifier` (`n_estimators=150`, `max_depth=8`) with a stratified 75/25 train-test split, evaluated using ROC-AUC, a classification report, and feature importance plots.
+Predicts customer churn using synthetic transaction and support-ticket data:
+
+- **Synthetic Data Generation**: 2,000 customers with `tenure_months`, `monthly_tx_count`, `avg_tx_value_kes`, `days_since_last_tx`, `support_tickets_90d`, `failed_tx_rate`, and a derived `churned` target.
+- **Exploratory Data Analysis (EDA)**: Visualizes churn patterns across days since last transaction, 90-day support tickets, and average transaction value (KES).
+- **Feature Engineering**: Adds `monthly_volume_kes` and `tx_per_tenure_month`.
+- **Modeling & Evaluation**: Trains a balanced `RandomForestClassifier` (`n_estimators=150`, `max_depth=8`) with a stratified 75/25 train-test split, evaluated using ROC-AUC, a classification report, and feature importance plots.
+
+### 2. Mobile Money Fraud & Anomaly Detection ([Mobile Money Fraud and Anomally datection.ipynb](Mobile%20Money%20Fraud%20and%20Anomally%20datection.ipynb))
+
+Detects fraudulent mobile money transactions using imbalanced classification techniques:
+
+- **Synthetic Data Generation**: 15,000 chronological transactions (`SEND_MONEY`, `PAYBILL`, `BUY_GOODS`, `WITHDRAW`) with `amount_kes`, `sender_balance_before`, `new_device_flag`, `pin_attempts`, and a derived `is_fraud` target.
+- **Feature Engineering**: Extracts `hour`, `is_late_night`, `balance_drain_ratio`, `log_amount_kes`, `mins_since_prev_tx`, `amount_vs_user_avg`, and one-hot encoded transaction types.
+- **Modeling & Evaluation**: Compares `LogisticRegression` (with `StandardScaler`) and `GradientBoostingClassifier` (`n_estimators=150`) on a 75/25 chronological split, evaluated with ROC-AUC, PR-AUC, Precision-Recall curves, and threshold-based confusion matrix metrics.
 
 ## Tech Stack
 
@@ -32,4 +42,4 @@ A machine learning notebook for predicting customer churn using synthetic transa
    pip install matplotlib numpy pandas scikit-learn
    ```
 
-3. Open and run `customercare.ipynb` in Jupyter, VS Code, or Antigravity.
+3. Open and run either notebook in Jupyter, VS Code, or Antigravity.
